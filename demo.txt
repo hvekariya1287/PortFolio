@@ -1,0 +1,1339 @@
+import React, { useRef } from 'react'
+import NavBar from './Components/NavBar'
+import Hero from './Components/Hero/Hero'
+import About from './Components/About/About'
+import Project from './Components/Project/Project'
+import Skill from './Components/Skills/skill'
+import Journey from './Components/Journey/Journey'
+import Contact from './Components/ContactMe/Contact'
+import { useLocation } from 'react-router-dom'
+
+function App() {
+
+    const aboutRef = useRef(null);
+    const skillRef = useRef(null);
+    const journeyRef = useRef(null);
+    const projectsRef = useRef(null);
+    const contactRef = useRef(null);
+    const homeRef = useRef(null);
+
+    // const scrollToSkill = () => {
+    //   skillRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+
+    // const scrollToHome = () => {
+    //   homeRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+    // const scrollToJourney = () => {
+    //   journeyRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+    // const scrollToAbout = () => {
+    //   aboutRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+
+    // const scrollToProjects = () => {
+    //   projectsRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+
+    // const scrollToContact = () => {
+    //   contactRef.current.scrollIntoView({ behavior: "smooth" });
+    // };
+    const location = useLocation();
+
+    useEffect(() => {
+        const map = {
+            "/": homeRef,
+            "/about": aboutRef,
+            "/skills": skillRef,
+            "/projects": projectsRef,
+            "/journey": journeyRef,
+            "/contact": contactRef,
+        };
+
+        const ref = map[location.pathname];
+
+        ref?.current?.scrollIntoView({ behavior: "smooth" });
+    }, [location.pathname]);
+
+    return (
+        <div className= 'flex flex-col items-center text-white bg-gray-900  bg-linear-to-br from-black via-slate-950 to-black' >
+        <NavBar
+        // scrollToAbout={scrollToAbout}
+        // scrollToProjects={scrollToProjects}
+        // scrollToSkill={scrollToSkill}
+        // scrollToJourney={scrollToJourney}
+        // scrollToContact={scrollToContact}
+        // scrollToHome={scrollToHome}
+      />
+        < Hero refer = { homeRef } />
+            <About ref={ aboutRef } />
+                < Skill ref = { skillRef } />
+                    <Project ref={ projectsRef } />
+                        < Journey ref = { journeyRef } />
+                            <Contact ref={ contactRef } />
+                                </div>
+  )
+}
+
+export default App
+
+
+// responsive...
+// dynamic
+
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+
+const NAV_WIDTH = 80; // w-20 = 80px
+const GAP = 12;      // gap-3 = 12px
+
+function NavBar({ scrollToAbout, scrollToProjects, scrollToSkill, scrollToJourney, scrollToContact, scrollToHome }) {
+    const location = useLocation();
+    const [index, setIndex] = useState(0);
+
+    const routes = [
+        { path: "/", label: "Home" },
+        { path: "/about", label: "About" },
+        { path: "/skills", label: "Skills" },
+        { path: "/projects", label: "Projects" },
+        { path: "/journey", label: "Journey" },
+        { path: "/contact", label: "Contact" },
+    ];
+
+    useEffect(() => {
+        const i = routes.findIndex(r => r.path === location.pathname);
+        setIndex(i === -1 ? 0 : i);
+    }, [location]);
+
+    return (
+        <nav className= "fixed z-50 border bg-gray-800 border-gray-600 flex items-center justify-between w-[90%] p-3 rounded-full px-5 mt-7" >
+        <div className="logo text-4xl font-semibold text-cyan-400 ml-2" > HV </div>
+
+            < ul className = "flex gap-3 relative" >
+                {/* Slider */ }
+                < span
+    className = "absolute bg-cyan-400 h-10 rounded-xl transition-all duration-400 z-[-1]"
+    style = {{
+        width: NAV_WIDTH,
+            transform: `translateX(${index * (NAV_WIDTH + GAP)}px)`,
+                    }
+}
+                > </span>
+
+{
+    routes.map((item, i) => (
+        <NavLink key= { item.path } to = { item.path }  
+                    className = {({ isActive }) => `w-20 py-2 text-center font-semibold transition-all duration-400 ${isActive ? "text-black" : "text-gray-400"}`}
+                    > { item.label } </NavLink>
+                ))}
+</ul>
+
+    < Link to = '/contact' >
+        <button className="rounded-full border-2 text-white font-semibold px-5 py-2 border-cyan-400" > Get In Touch </button>
+            </Link>
+            </nav>
+    );
+}
+
+export default NavBar;
+import { FaLaptopCode } from "react-icons/fa";
+import { motion } from "framer-motion";
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function Badge() {
+  return (
+    <div>
+      {/* Badge */}
+      <motion.div
+        viewport={{ once: false }}
+        className="inline-flex items-center gap-2 px-4 py-1 mb-6 rounded-full border border-cyan-400/40 text-cyan-400 text-sm justify-center mx-auto"
+        variants={itemVariants}
+      >
+        <motion.span
+          animate={{ rotate: [0, 20, 0, -20, 0] }}
+          transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+        >
+          <FaLaptopCode className="text-cyan-400" />
+        </motion.span>
+        Welcome to My Portfolio
+      </motion.div>
+    </div>
+  )
+}
+
+export default Badge
+import React from 'react'
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function Buttons() {
+    return (
+        <div>
+            <motion.div
+                variants={itemVariants}
+                className="mt-10 flex flex-wrap items-center justify-center gap-6">
+                <motion.button
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => navigate("/contact")}
+                    className="px-8 py-3 rounded-full bg-cyan-400 text-black font-semibold shadow-lg hover:bg-cyan-300 transition"
+                >
+                    Get In Touch
+                </motion.button>
+
+                <motion.button
+                    whileTap={{ scale: 0.9 }}
+                    className="px-8 py-3 rounded-full border border-cyan-400 text-cyan-400 font-semibold shadow-lg hover:bg-cyan-400 hover:text-black transition"
+                >
+                    Download CV
+                </motion.button>
+            </motion.div>
+        </div>
+    )
+}
+
+export default Buttons
+import React, { forwardRef, useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import FOG from "vanta/dist/vanta.fog.min";
+import * as THREE from "three";
+import { motion } from "framer-motion";
+import SocialIcons from "./SocialIcons";
+import Buttons from "./Buttons";
+import Intro from "./Intro";
+import Badge from "./Badge";
+
+
+// Variants for staggered container
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.25,
+    },
+  },
+};
+
+function Hero(props,refer) {
+  const vantaRef = useRef(null);
+  const vantaEffect = useRef(null);
+
+  useEffect(() => {
+    if (!vantaEffect.current) {
+
+      vantaEffect.current = FOG({
+        el: vantaRef.current,
+        THREE,
+
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+
+        minHeight: 200.0,
+        minWidth: 200.0,
+
+        highlightColor: 0x1fb6d9, // slightly muted cyan
+        midtoneColor: 0x0b8ecf,   // deeper cyan-blue
+        lowlightColor: 0x020617,  // slate-950
+        baseColor: 0x020617,
+
+        blurFactor: 0.8,   // softer fog
+        zoom: 1.03,        // less aggressive
+        speed: 3,        // calmer motion
+      });
+
+    }
+
+    return () => {
+      if (vantaEffect.current) {
+        vantaEffect.current.destroy();
+        vantaEffect.current = null;
+      }
+    };
+  }, []);
+
+  // const OnMouseMoveFunction = (e) => {
+  //   const spotlight = document.getElementById("spotlight");
+  //   if (!spotlight) return;
+  //   const rect = spotlight.parentElement.getBoundingClientRect();
+  //   const x = e.clientX - rect.left;
+  //   const y = e.clientY - rect.top;
+  //   spotlight.style.left = `${x}px`;
+  //   spotlight.style.top = `${y}px`;
+  // }
+
+  return (
+    <section
+      refer={refer}
+      className="relative min-h-screen w-full flex items-center justify-center bg-[#05080f] overflow-hidden"
+      ref={vantaRef}
+    // onMouseMove={OnMouseMoveFunction}
+    >
+      {/* Spotlight Effect */}
+      {/* <div
+        id="spotlight"
+        className="pointer-events-none absolute w-87.5 h-87.5 rounded-full bg-cyan-400/30 blur-[180px] opacity-80"
+        style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}
+      /> */}
+
+      {/* Background Glow */}
+      {/* <div className="absolute inset-0">
+        <div className="absolute -top-40 -left-40 w-125 h-125 bg-cyan-400/20 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 right-0 w-125 h-125 bg-purple-500/20 rounded-full blur-[160px]" />
+      </div> */}
+
+      {/* Content */}
+      <motion.div
+        className="relative z-10 text-center max-w-4xl px-6"
+        variants={containerVariants}
+        initial="hidden"
+        viewport={{ once: false }}
+        whileInView="visible">
+
+        {/* badge */}
+        <Badge />
+
+        {/* intro */}
+        <Intro />
+
+        {/* Buttons */}
+        <Buttons />
+
+        {/* socail icons */}
+        <SocialIcons />
+
+      </motion.div>
+    </section>
+  );
+}
+
+export default forwardRef(Hero);
+import React from 'react'
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0 },
+};
+
+function Intro() {
+    return (
+        <div>
+            {/* Heading */}
+            <motion.h1
+                viewport={{ once: false }}
+                variants={itemVariants}
+                className="text-5xl md:text-6xl lg:text-7xl font-bold text-white"
+            >
+                Hi, I'm <span className="text-cyan-400">Hasti</span>
+            </motion.h1>
+
+            {/* Sub Heading */}
+            <motion.h2
+                viewport={{ once: false }}
+                variants={itemVariants}
+                className="mt-4 text-xl md:text-2xl font-semibold"
+            >
+                <span className="bg-linear-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                    Full Stack Developer
+                </span>
+                <span className="text-gray-400"> • BSc. IT Student</span>
+            </motion.h2>
+
+            {/* Description */}
+            <motion.p
+                viewport={{ once: false }}
+                variants={itemVariants}
+                className="mt-6 text-gray-400 max-w-2xl mx-auto leading-relaxed"
+            >
+                Passionate about creating beautiful, modern web experiences with
+                smooth animations and clean code. Currently learning Full Stack
+                Development at Sunrise Institute.
+            </motion.p>
+        </div>
+    )
+}
+
+export default Intro
+import React from 'react'
+import { Link, useNavigate } from "react-router-dom";
+import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
+import { motion } from "framer-motion";
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function SocialIcons() {
+  return (
+    <div>
+       {/* Social Icons */}
+        <motion.div
+          variants={itemVariants}
+          className="mt-12 flex justify-center gap-6"
+        >
+          {[FaGithub, FaLinkedinIn, FaEnvelope].map((Icon, idx) => (
+            <motion.div
+              key={idx}
+              whileTap={{ scale: 0.8 }}
+              className="w-11 h-11 flex items-center justify-center rounded-full border border-white text-white shadow-md hover:text-cyan-400 hover:border-cyan-400 transition"
+            >
+              <Icon />
+            </motion.div>
+          ))}
+        </motion.div>
+    </div>
+  )
+}
+
+export default SocialIcons
+import { motion } from "framer-motion";
+import JourneyContent from "./JourneyContent";
+import { forwardRef } from "react";
+
+function Journey(props,ref) {
+
+    const fadeUp = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.30,
+            },
+        },
+    };
+
+
+    return (
+        <div className="w-full  text-white pt-20 px-6 " ref={ref}>
+            <motion.div
+                className="text-center max-w-3xl mx-auto mb-10"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                // viewport={{ once: true }}
+                transition={{ duration: 0.5 }}>
+
+                <motion.p
+                    variants={fadeUp}
+                    className="text-cyan-400 text-sm tracking-widest mb-2">
+                    MY PATH
+                </motion.p>
+                <motion.h2
+                    variants={fadeUp}
+                    className="text-4xl md:text-5xl font-bold mb-4">
+                    Learning <span className="text-cyan-400">Journey</span>
+                </motion.h2>
+                <motion.p
+                    variants={fadeUp}
+                    className="text-gray-400">
+                    Key milestones and achievements in my development journey
+                </motion.p>
+            </motion.div>
+
+            <JourneyContent/>
+
+        </div>
+    )
+}
+
+export default forwardRef(Journey)
+import { motion } from "framer-motion";
+import { FaBookOpen, FaCode, FaReact, FaStar, FaTrophy, FaCertificate, FaJs, FaGithub, FaQuoteLeft } from "react-icons/fa";
+
+const milestones = [
+    {
+        icon: FaBookOpen,
+        title: "Started Learning Programming",
+        desc: "Began my journey with C language and basic programming concepts.",
+    },
+    {
+        icon: FaCode,
+        title: "Web Development Discovery",
+        desc: "Fell in love with HTML, CSS, and creating visual interfaces.",
+    },
+    {
+        icon: FaReact,
+        title: "First React Project",
+        desc: "Built my first interactive web application using React.js.",
+    },
+    {
+        icon: FaStar,
+        title: "Joined Sunrise Institute",
+        desc: "Enrolled in Full Stack Development training program.",
+    },
+    {
+        icon: FaTrophy,
+        title: "Portfolio Creation",
+        desc: "Designed and developed this modern portfolio website.",
+    },
+];
+
+const certificates = [
+    { title: "Web Development Fundamentals", type: "Online Course", year: "2023", icon: FaCertificate },
+    { title: "JavaScript Essentials", type: "Self-Learning", year: "2023", icon: FaJs },
+    { title: "React.js Basics", type: "Online Course", year: "2024", icon: FaReact },
+    { title: "Git & GitHub", type: "Self-Learning", year: "2024", icon: FaGithub },
+];
+
+const leftVariant = {
+    hidden: { opacity: 0, x: -80 },
+    visible: { opacity: 1, x: 0 },
+};
+
+const rightVariant = {
+    hidden: { opacity: 0, x: 80 },
+    visible: { opacity: 1, x: 0 },
+};
+
+ function JourneyContent() {
+    return (
+        <section className="max-w-6xl mx-auto px-6 py-20 text-white">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                {/* Milestones */}
+                <div>
+                    <h2 className="text-2xl font-semibold mb-8 flex items-center gap-2">
+                        🚀 Milestones
+                    </h2>
+                    <div className="space-y-6">
+                        {milestones.map((item, i) => {
+                            const Icon = item.icon;
+                            return (
+                                <motion.div
+                                    key={i}
+                                    variants={leftVariant}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: false }}
+                                    transition={{ duration: 0.6, delay: i * 0.1 }}
+                                    className="flex items-start gap-5 "
+                                >
+                                    <div className="p-3 rounded-lg bg-cyan-500/20 text-cyan-400 mt-1">
+                                        <Icon />
+                                    </div>
+                                    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 w-full transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]">
+                                        <h3 className="font-semibold">{item.title}</h3>
+                                        <p className="text-sm text-white/70 mt-1">{item.desc}</p>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Certificates */}
+                <div>
+                    <h2 className="text-2xl font-semibold mb-8 flex items-center gap-2">
+                        🎓 Certificates & Learning
+                    </h2>
+                    <div className="space-y-6">
+                        {certificates.map((item, i) => {
+                            const Icon = item.icon;
+                            return (
+                                <motion.div
+                                    key={i}
+                                    variants={rightVariant}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: false }}
+                                    transition={{ duration: 0.6, delay: i * 0.1 }}
+                                    className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]"
+                                >
+                                    <div className="flex items-center gap-4 ">
+                                        <div className="p-3 rounded-lg bg-cyan-500/20 text-cyan-400">
+                                            <Icon />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold">{item.title}</h3>
+                                            <p className="text-sm text-white/60">{item.type}</p>
+                                        </div>
+                                    </div>
+                                    <span className="text-sm px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400">
+                                        {item.year}
+                                    </span>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+
+                    {/* Quote */}
+                    <motion.div
+                        variants={rightVariant}
+                        initial="hidden"
+                        whileInView="visible"   
+                        viewport={{ once: false }}
+                        transition={{ duration: 0.6, delay: 0.4 }}
+                        className="mt-8 p-6 rounded-2xl bg-linear-to-r from-cyan-400 to-blue-500 text-black transition-all duration-300 ease-out hover:scale-1.02] hover:shadow-[0_0px_20px_rgba(59,130,246,0.35)] "
+                    >
+                        <FaQuoteLeft className="text-2xl mb-2" />
+                        <p className="font-semibold">Every expert was once a beginner</p>
+                        <p className="text-sm mt-2">
+                            I believe in continuous learning and improvement. Every day brings new opportunities to grow.
+                        </p>
+                    </motion.div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+export default JourneyContent
+import { FiFolder, FiExternalLink, FiGithub } from "react-icons/fi";
+import { motion } from "framer-motion";
+
+const projects = [
+  {
+    title: "Portfolio Website",
+    description:
+      "A modern, animated portfolio website built with React, Tailwind CSS, and Framer Motion featuring multiple themes.",
+    gradient: "from-cyan-400 to-blue-500",
+    tech: ["React", "Tailwind CSS", "Framer Motion"],
+    links: true,
+  },
+  {
+    title: "Task Management App",
+    description:
+      "A productivity app with drag-and-drop functionality, categories, and progress tracking features.",
+    gradient: "from-yellow-400 to-orange-500",
+    tech: ["React", "Local Storage", "CSS"],
+    links: true,
+  },
+  {
+    title: "E-commerce Landing",
+    description:
+      "A responsive e-commerce landing page with product showcases, animations, and modern design patterns.",
+    gradient: "from-pink-500 to-rose-500",
+    tech: ["HTML", "CSS", "JavaScript"],
+    links: true,
+  },
+];
+
+const Item = () => {
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  return (
+    <section className="py-16 px-6">
+      <div className="max-w-6xl mx-auto">
+
+        <motion.div className="grid md:grid-cols-3 gap-8 "
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
+          initial="hidden"
+          whileInView="visible">
+
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className="group relative bg-[#0f172a] rounded-2xl overflow-hidden hover:shadow-[0_0_2px_2px_rgba(94,234,212,1)] transition-all duration-300"
+            >
+              {/* Gradient Header */}
+              <div
+                className={`h-36 bg-linear-to-r ${project.gradient} relative`}
+              >
+                <div className="absolute top-4 left-4 bg-black/30 p-2 rounded-lg">
+                  <FiFolder className="text-cyan-400 text-xl" />
+                </div>
+
+                {project.links && (
+                  <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition">
+                    <button className="p-3 rounded-full bg-black/50 hover:bg-cyan-400 hover:text-black transition">
+                      <FiExternalLink />
+                    </button>
+                    <button className="p-3 rounded-full bg-black/50 hover:bg-cyan-400 hover:text-black transition">
+                      <FiGithub />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="text-lg font-semibold group-hover:text-cyan-400 transition-all duratuion-300 text-white mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-slate-400 text-sm mb-4">
+                  {project.description}
+                </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((item, i) => (
+                    <span
+                      key={i}
+                      className="text-xs px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-400"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* View All Button */}
+        <motion.div
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
+          initial="hidden"
+          whileInView="visible"
+          className="flex justify-center mt-12">
+          <button className="flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black hover:font-semibold transition duration-300">
+            View All Projects
+            <FiExternalLink />
+          </button>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Item;
+import { motion } from "framer-motion";
+import Item from './Item'
+import { forwardRef } from "react";
+
+function Project(props,ref) {
+
+    const fadeUp = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.30,
+            },
+        },
+    };
+
+
+    return (
+        <div className="w-full  text-white pt-20 px-6 " ref={ref}>
+            <motion.div
+                className="text-center max-w-3xl mx-auto mb-10"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                // viewport={{ once: true }}
+                transition={{ duration: 0.5 }}>
+
+                <motion.p
+                    variants={fadeUp}
+                    className="text-cyan-400 text-sm tracking-widest mb-2">
+                    MY WORK
+                </motion.p>
+                <motion.h2
+                    variants={fadeUp}
+                    className="text-4xl md:text-5xl font-bold mb-4">
+                    Featured <span className="text-cyan-400">Projects</span>
+                </motion.h2>
+                <motion.p
+                    variants={fadeUp}
+                    className="text-gray-400">
+                    A selection of projects I've built while learning and growing as a developer
+                </motion.p>
+            </motion.div>
+
+            <Item/>
+        </div>
+    )
+}
+
+export default forwardRef(Project)
+import { motion } from "framer-motion";
+import { FaReact, FaNodeJs, FaPython, FaGithub, FaJs, FaDatabase, FaCode, FaBolt, FaCss3Alt } from "react-icons/fa";
+import SkillHead from "./SkillHead"
+import { forwardRef } from "react";
+
+const skills = [
+    // Frontend
+    { title: "React.js", percent: 92, icon: FaReact, color: "from-cyan-400 to-blue-500" },
+    { title: "JavaScript (ES6+)", percent: 88, icon: FaJs, color: "from-yellow-400 to-amber-500" },
+    { title: "Tailwind CSS", percent: 90, icon: FaCss3Alt, color: "from-sky-400 to-cyan-400" },
+
+    // Backend
+    { title: "Node.js", percent: 85, icon: FaNodeJs, color: "from-green-400 to-emerald-500" },
+    { title: "SQL Databases", percent: 73, icon: FaDatabase, color: "from-blue-400 to-indigo-500" },
+    { title: "Python", percent: 79, icon: FaPython, color: "from-yellow-400 to-green-500" },
+
+    // Tools & Workflow
+    { title: "Git & GitHub", percent: 89, icon: FaGithub, color: "from-slate-400 to-slate-600" },
+    { title: "VS Code", percent: 92, icon: FaCode, color: "from-blue-500 to-cyan-400" },
+    { title: "REST APIs", percent: 94, icon: FaBolt, color: "from-purple-400 to-indigo-500" },
+];
+
+
+const container = {
+    hidden: {},
+    show: {
+        transition: { staggerChildren: 0.15 },
+    },
+};
+
+const item = {
+    hidden: { opacity: 0, y: 40 },
+    show: { opacity: 1, y: 0 },
+};
+
+function Skill(props, ref) {
+    return (
+        <section className="py-20 px-6"
+            ref={ref}
+        >
+            <SkillHead />
+            <div className="w-7xl mx-auto">
+                <motion.div
+                    variants={container}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: false }}
+                    className="grid md:grid-cols-3 gap-8"
+                >
+                    {skills.map((skill, index) => {
+                        const Icon = skill.icon;
+                        return (
+                            <motion.div
+                                key={index}
+                                variants={item}
+                                className={' group relative rounded-2xl p-6 backdrop-blur-xl bg-white/5 border border-white/10 transition-all duration-300 hover:-translate-y-2 hover:border-white/30 '}
+                            >
+                                {/* Glow layer */}
+                                <div
+                                    className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-30 transition duration-300
+                  bg-linear-to-br ${skill.color} blur-2xl -z-2`}
+                                />
+
+                                {/* Icon */}
+                                <div
+                                    className={`w-12 h-12 rounded-xl flex items-center justify-center
+                  bg-linear-to-br ${skill.color} text-white mb-4
+                  transition-transform duration-300 group-hover:scale-110`}
+                                >
+                                    <Icon size={22} />
+                                </div>
+
+                                {/* Title */}
+                                <h3 className="font-semibold text-white mb-4">
+                                    {skill.title}
+                                </h3>
+
+                                {/* Progress */}
+                                <div className="flex items-center gap-3">
+                                    <div className="relative flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+                                        <motion.div
+                                            initial={{ width: 0 }}
+                                            whileInView={{ width: `${skill.percent}%` }}
+                                            transition={{ duration: 0.8, ease: "easeOut" }}
+                                            className={`absolute left-0 top-0 h-full bg-linear-to-r ${skill.color}`}
+                                        />
+                                    </div>
+                                    <span className="text-sm text-white/60">
+                                        {skill.percent}%
+                                    </span>
+                                </div>
+                            </motion.div>
+                        );
+                    })}
+                </motion.div>
+            </div>
+        </section>
+    );
+};
+
+export default forwardRef(Skill);
+
+import { motion } from "framer-motion";
+
+function SkillHead() {
+
+    const fadeUp = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.30,
+            },
+        },
+    };
+
+
+    return (
+        <div className="w-full  text-white pt-12 px-6 ">
+            <motion.div
+                className="text-center max-w-3xl mx-auto mb-20"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                // viewport={{ once: true }}
+                transition={{ duration: 0.5 }}>
+
+                <motion.p
+                    variants={fadeUp}
+                    className="text-cyan-400 text-sm tracking-widest mb-2">
+                    WHAT I WORK WITH
+                </motion.p>
+                <motion.h2
+                    variants={fadeUp}
+                    className="text-4xl md:text-5xl font-bold mb-4">
+                    My <span className="text-cyan-400">Skills</span>
+                </motion.h2>
+                <motion.p
+                    variants={fadeUp}
+                    className="text-gray-400">
+                    Technologies and tools I use to bring ideas to life
+                </motion.p>
+            </motion.div>
+
+            
+        </div>
+    )
+}
+
+export default SkillHead
+import {
+    FaHeart,
+    FaBullseye,
+    FaCode,
+    FaGraduationCap,
+    FaBookOpen,
+} from "react-icons/fa";
+import { motion } from "framer-motion";
+import InfoCard from "./InfoCard";
+import TimelineItem from "./TimelineItem";
+import { forwardRef } from "react";
+
+function About (props,ref) {
+
+    const fadeUp = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.30,
+            },
+        },
+    };
+
+
+    return (
+        <section
+        ref={ref}
+            className=" w-full  text-white py-20 px-6 "
+        >
+            {/* Header */}
+            <motion.div
+                className="text-center max-w-3xl mx-auto mb-20"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                // viewport={{ once: true }}
+                transition={{ duration: 0.5 }}>
+
+                <motion.p
+                    variants={fadeUp}
+                    className="text-cyan-400 text-sm tracking-widest mb-2">
+                    GET TO KNOW ME
+                </motion.p>
+                <motion.h2
+                    variants={fadeUp}
+                    className="text-4xl md:text-5xl font-bold mb-4">
+                    About <span className="text-cyan-400">Me</span>
+                </motion.h2>
+                <motion.p
+                    variants={fadeUp}
+                    className="text-gray-400">
+                    A passionate developer who loves turning ideas into beautiful,
+                    interactive digital experiences.
+                </motion.p>
+            </motion.div>
+
+            {/* Main Content */}
+            <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 relative">
+                {/* Left Cards */}
+                <div className="space-y-10">
+                    <InfoCard
+                        icon={<FaHeart />}
+                        iconBg="bg-cyan-400"
+                        title="My Passion"
+                        text="I am especially interested in creating visually attractive, smooth,
+            and interactive websites that provide a great user experience.
+            Beyond web development, I have a strong curiosity about data
+            science and how data can generate meaningful insights."
+                    />
+
+                    <InfoCard
+                        icon={<FaBullseye />}
+                        iconBg="bg-pink-500"
+                        title="My Goal"
+                        text="To become a skilled full-stack developer who can create impactful
+            digital solutions while continuously learning and evolving. I
+            believe in learning by building, experimenting, and improving step
+            by step."
+                    />
+                </div>
+
+                {/* Timeline */}
+                <div className="relative pl-20">
+                    {/* Vertical Line */}
+                    <div className="absolute left-4 top-0 h-full w-0.5 bg-linear-to-b from-cyan-400 via-purple-500 to-cyan-400" />
+
+                    <TimelineItem
+                        icon={<FaCode />}
+                        color="text-cyan-400"
+                        label="Present"
+                        title="Full Stack Development Training"
+                        subtitle="Sunrise Institute"
+                        desc="Learning advanced frontend and backend development concepts with hands-on projects."
+                    />
+
+                    <TimelineItem
+                        icon={<FaGraduationCap />}
+                        color="text-purple-400"
+                        label="2022 - Present"
+                        title="BSc. Information Technology"
+                        subtitle="Gyan Manjari Innovative University"
+                        desc="Pursuing Bachelor's degree with focus on web technologies and software development."
+                    />
+
+                    <TimelineItem
+                        icon={<FaBookOpen />}
+                        color="text-cyan-400"
+                        label="Ongoing"
+                        title="Self-Learning Journey"
+                        subtitle="Personal Development"
+                        desc="Continuously exploring React.js, modern CSS, animations, and data science fundamentals."
+                    />
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default forwardRef(About);
+import { motion } from "framer-motion";
+
+const InfoCard = ({ icon, iconBg, title, text }) => {
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      // viewport={{ once: true }}
+      transition={{ duration: 0.5}}
+      whileHover={{
+        x: -6,
+        boxShadow: "0 0 2px 2px oklch(86.5% 0.127 207.078)",
+      }}
+      className="
+        bg-white/5 backdrop-blur-md
+        border border-white/10
+        rounded-2xl p-6  flex
+      "
+    >
+      <div
+        className={`w-37.5 h-12 mr-5 flex items-center justify-center rounded-xl text-black mb-4 ${iconBg}`}
+      >
+        {icon}
+      </div>
+      <div>
+        <h3 className="text-xl font-semibold mb-2">{title}</h3>
+        <p className="text-gray-400 text-sm leading-relaxed">{text}</p>
+      </div>
+    </motion.div>
+  );
+};
+
+export default InfoCard
+import React from 'react'
+import { motion } from 'framer-motion';
+
+
+const TimelineItem = ({ icon, label, title, subtitle, desc, color }) => {
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      // viewport={{ once: true }}
+      transition={{ duration: 0.5}}
+      // whileHover={{
+      //   x: 6,
+      //   // boxShadow: "0 0 30px rgba(168,85,247,0.3)",
+      // }}
+      className="relative mb-12"
+    >
+      <div
+        className={`absolute -left-[5.1rem] top-1 w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center ${color}`}
+      >
+        {icon}
+      </div>
+
+      <p className={`text-sm mb-2 ml-1 ${color}`}>{label}</p>
+
+      <motion.div
+        whileHover={{
+          x: 6,
+          boxShadow: "0 0 2px 2px oklch(86.5% 0.127 207.078)",
+        }}
+        className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+        <h4 className="font-semibold">{title}</h4>
+        <p className="text-sm text-gray-400">{subtitle}</p>
+        <p className="text-sm text-gray-500 mt-2">{desc}</p>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+
+export default TimelineItem
+import { motion } from "framer-motion";
+import Form from "./Form";
+import { forwardRef } from "react";
+
+function Contact(props,ref) {
+
+    const fadeUp = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+    };
+
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.30,
+            },
+        },
+    };
+
+
+    return (
+        <div className="w-full  text-white pt-20 px-6 " ref={ref}>
+            <motion.div
+                className="text-center max-w-3xl mx-auto mb-10"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false }}
+                transition={{ duration: 0.5 }}>
+
+                <motion.p
+                    variants={fadeUp}
+                    className="text-cyan-400 text-sm tracking-widest mb-2">
+                    GET IN TOUCH
+                </motion.p>
+                <motion.h2
+                    variants={fadeUp}
+                    className="text-4xl md:text-5xl font-bold mb-4">
+                    Let's <span className="text-cyan-400">Connect</span>
+                </motion.h2>
+                <motion.p
+                    variants={fadeUp}
+                    className="text-gray-400">
+                    Have a project in mind or just want to chat? I'd love to hear from you!
+                </motion.p>
+            </motion.div>
+
+            <Form/>
+        </div>
+    )
+}
+
+export default forwardRef(Contact)
+import { motion } from "framer-motion";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane, FaCircle } from "react-icons/fa";
+import Info from "./Info";
+
+const leftVariant = {
+    hidden: { opacity: 0, x: -80 },
+    visible: { opacity: 1, x: 0 },
+};
+
+function Form() {
+    return (
+        <section className="max-w-6xl mx-auto px-6 py-20 text-white">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                {/* Left Info */}
+                <Info/>
+
+                {/* Right Form */}
+                <motion.div
+                    variants={leftVariant}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 transition-all duration-300 ease-out hover:border-cyan-400  hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]"
+                >
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label className="text-sm text-white/70">Name</label>
+                            <input
+                                type="text"
+                                placeholder="Your name"
+                                className="mt-2 w-full rounded-lg bg-black/20 border border-white/10 px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                            />
+                        </div>
+                        <div>
+                            <label className="text-sm text-white/70">Email</label>
+                            <input
+                                type="email"
+                                placeholder="your@email.com"
+                                className="mt-2 w-full rounded-lg bg-black/20 border border-white/10 px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="mt-4">
+                        <label className="text-sm text-white/70">Subject</label>
+                        <input
+                            type="text"
+                            placeholder="What's this about?"
+                            className="mt-2 w-full rounded-lg bg-black/20 border border-white/10 px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                        />
+                    </div>
+
+                    <div className="mt-4">
+                        <label className="text-sm text-white/70">Message</label>
+                        <textarea
+                            rows="5"
+                            placeholder="Tell me about your project or just say hi..."
+                            className="mt-2 w-full rounded-lg bg-black/20 border border-white/10 px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 resize-none"
+                        />
+                    </div>
+
+                    <motion.button
+                        whileTap={{scale: 0.8}}
+                        className="mt-6 w-full flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-400 to-blue-500 py-3 text-black font-medium transition-all duration-300"
+                    >
+                        Send Message <FaPaperPlane />
+                    </motion.button>
+                </motion.div>
+            </div>
+        </section>
+    );
+}
+
+export default Form
+import React from 'react'
+import { motion } from "framer-motion";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaPaperPlane, FaCircle } from "react-icons/fa";
+
+const leftVariant = {
+    hidden: { opacity: 0, x: -80 },
+    visible: { opacity: 1, x: 0 },
+};
+
+function Info() {
+    return (
+        <div>
+            <div className="space-y-6">
+                <motion.div
+                    variants={leftVariant}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false }}
+                    transition={{ duration: 0.6 }}
+                    className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)] "
+                >
+                    <div className="p-3 rounded-lg bg-cyan-500/20 text-cyan-400">
+                        <FaEnvelope />
+                    </div>
+                    <div>
+                        <p className="text-sm text-white/60">Email</p>
+                        <p className="font-medium">12hastivekariya@example.com</p>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    variants={leftVariant}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                    className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]"
+                >
+                    <div className="p-3 rounded-lg bg-purple-500/20 text-purple-400">
+                        <FaMapMarkerAlt />
+                    </div>
+                    <div>
+                        <p className="text-sm text-white/60">Location</p>
+                        <p className="font-medium">Gujarat, India</p>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    variants={leftVariant}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]"
+                >
+                    <div className="p-3 rounded-lg bg-cyan-500/20 text-cyan-400">
+                        <FaPhoneAlt />
+                    </div>
+                    <div>
+                        <p className="text-sm text-white/60">Phone</p>
+                        <p className="font-medium">Available on request</p>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    variants={leftVariant}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: false }}
+                    transition={{ duration: 0.6, delay: 0.3 }}
+                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md p-5 transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white hover:shadow-[0_0px_30px_rgba(34,211,238,0.15)]"
+                >
+                    <FaCircle className="text-green-400 text-xs" />
+                    <p className="font-medium">Available for opportunities</p>
+                </motion.div>
+            </div>
+        </div>
+    )
+}
+
+export default Info
